@@ -1,12 +1,11 @@
 import logger from "@shared/logger";
 import type {ElasticService} from "@shared/persistent-logger";
-import GrpcService from "../infrastructure/grpc/service";
-import HttpServerService from "../infrastructure/http/server.service";
+import LifecycleComponent from "./ports/lifecycle.port";
 
 export class Application {
     constructor(
-        private readonly grpcService: GrpcService,
-        private readonly httpService: HttpServerService,
+        private readonly grpcService: LifecycleComponent,
+        private readonly httpService: LifecycleComponent,
         private readonly elasticService?: ElasticService,
     ) {
     }

@@ -83,8 +83,10 @@ describe('HealthHandler', () => {
     describe('status', () => {
         it('should call statusUseCase and return response', async () => {
             const mockResponse: healthProto.ServiceStatus = {
-                service: 'gateway',
-                status: healthProto.HealthStatus.HEALTH_STATUS_OK,
+                name: 'gateway',
+                version: '1.0.0',
+                env: 'test',
+                uptime: {seconds: 1, nanos: 0},
                 timestamp: new Date(),
             };
 
@@ -99,9 +101,7 @@ describe('HealthHandler', () => {
 
     describe('livez', () => {
         it('should call livezUseCase and return response', async () => {
-            const mockResponse: healthProto.LiveStatus = {
-                status: healthProto.HealthStatus.HEALTH_STATUS_OK,
-            };
+            const mockResponse: healthProto.LiveStatus = {live: true};
 
             mockLivezUseCase.execute.mockResolvedValue(mockResponse);
 
@@ -114,10 +114,7 @@ describe('HealthHandler', () => {
 
     describe('readyz', () => {
         it('should call readyzUseCase and return response', async () => {
-            const mockResponse: healthProto.ReadyStatus = {
-                status: healthProto.HealthStatus.HEALTH_STATUS_OK,
-                components: {db: healthProto.HealthStatus.HEALTH_STATUS_OK},
-            };
+            const mockResponse: healthProto.ReadyStatus = {ready: true};
 
             mockReadyzUseCase.execute.mockResolvedValue(mockResponse);
 

@@ -1,3 +1,4 @@
+import appConfig from "../infrastructure/app/config";
 import HealthUseCase from "../application/use-cases/health/health";
 import StatusUseCase from "../application/use-cases/health/status";
 import LivezUseCase from "../application/use-cases/health/livez";
@@ -30,8 +31,8 @@ function buildApplication() {
     const healthAggregator = new HealthAggregator();
 
     const fullHealthUseCase = new FullHealthUseCase(healthAggregator);
-    const healthUseCase = new HealthUseCase(healthAggregator);
-    const statusUseCase = new StatusUseCase;
+    const healthUseCase = new HealthUseCase(healthAggregator, appConfig);
+    const statusUseCase = new StatusUseCase(appConfig);
     const livezUseCase = new LivezUseCase;
     const readyzUseCase = new ReadyzUseCase;
 

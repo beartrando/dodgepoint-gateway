@@ -1,9 +1,9 @@
 import * as healthProto from "../../../contracts/proto/common/health";
-import HealthAggregator from "../../../infrastructure/grpc/clients/health.aggregator";
+import ServicesHealth from "../../ports/services-health.port";
 
 export class FullHealthUseCase {
 
-    constructor(private readonly healthAgregator: HealthAggregator) {
+    constructor(private readonly healthAgregator: ServicesHealth) {
     }
 
     async execute() {

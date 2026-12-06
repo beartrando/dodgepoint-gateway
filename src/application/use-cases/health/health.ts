@@ -1,10 +1,13 @@
 import * as healthProto from "../../../contracts/proto/common/health";
-import appConfig from "../../../infrastructure/app/config";
-import HealthAggregator from "../../../infrastructure/grpc/clients/health.aggregator";
+import ServicesHealth from "../../ports/services-health.port";
+import AppInfo from "../../ports/app-info.port";
 
 export class HealthUseCase {
 
-    constructor(private readonly healthAgregator: HealthAggregator) {
+    constructor(
+        private readonly healthAgregator: ServicesHealth,
+        private readonly appInfo: AppInfo,
+    ) {
     }
 
     async execute(): Promise<healthProto.HealthReport> {
@@ -28,7 +31,7 @@ export class HealthUseCase {
         }
 
         return {
-            service: appConfig.appName,
+            service: this.appInfo.appName,
             status,
             components,
             timestamp: new Date(),

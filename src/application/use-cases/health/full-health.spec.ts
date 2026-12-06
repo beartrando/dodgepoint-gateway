@@ -1,16 +1,16 @@
 import * as healthProto from '../../../contracts/proto/common/health';
 import FullHealthUseCase from './full-health';
-import HealthAggregator from '../../../infrastructure/grpc/clients/health.aggregator';
+import ServicesHealth from '../../ports/services-health.port';
 
 describe('FullHealthUseCase', () => {
     let fullHealthUseCase: FullHealthUseCase;
-    let mockHealthAggregator: jest.Mocked<HealthAggregator>;
+    let mockHealthAggregator: jest.Mocked<ServicesHealth>;
 
     beforeEach(() => {
         mockHealthAggregator = {
             checkAll: jest.fn(),
             check: jest.fn(),
-        } as unknown as jest.Mocked<HealthAggregator>;
+        } as unknown as jest.Mocked<ServicesHealth>;
 
         fullHealthUseCase = new FullHealthUseCase(mockHealthAggregator);
     });
