@@ -38,6 +38,7 @@
     "@grpc/grpc-js": "^1.14.3",
     "@bufbuild/protobuf": "^2.11.0",
     "@shared/grpc-client-manager": "workspace:*",
+    "@shared/grpc-server": "workspace:*",
     "@shared/logger": "workspace:*",
     "@shared/errors": "workspace:*",
     "cookie-parser": "^1.4.7",

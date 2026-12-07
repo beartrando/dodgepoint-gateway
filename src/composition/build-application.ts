@@ -73,7 +73,7 @@ function buildApplication() {
     // Прокси монтируется на "/" последним, иначе он перехватывает /gateway/* (health и др.)
     httpService.addRouter(proxyController.proxy);
     const grpcService = new GrpcService(grpcConfig.port);
-    grpcService.registerService(
+    grpcService.register(
         healthProto.HealthService,
         {
             check: healthHandler.check.bind(healthHandler),
