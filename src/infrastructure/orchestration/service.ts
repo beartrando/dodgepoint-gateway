@@ -1,6 +1,5 @@
 import {Request} from 'express';
 import * as orchestrationProto from "../../contracts/proto/orchestration";
-import logger from "@shared/logger";
 import OrchestrationClient from "../grpc/clients/orchestration.client";
 
 export class OrchestrationService {
@@ -36,17 +35,8 @@ export class OrchestrationService {
 
         const request: orchestrationProto.ProxyRequest = {method, path, body, headers, queryParams};
 
-        const resp = await this.orchestrationClient.proxy(request);
-
-        logger.log(resp);
-
-        if (resp) {
-            logger.log(
-                JSON.parse(Buffer.from(resp.body).toString("utf8"))
-            );
-        }
-
-        return resp;
+        // Ответ не логируется: в нём бывают токены (вход, обновление сессии) — TASK-17.
+        return this.orchestrationClient.proxy(request);
     }
 }
 
